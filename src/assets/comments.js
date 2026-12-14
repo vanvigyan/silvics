@@ -29,7 +29,7 @@
       'data-category': g.category, 'data-category-id': g.categoryId,
       'data-mapping': 'specific', 'data-term': id, 'data-strict': '1',
       'data-reactions-enabled': '1', 'data-emit-metadata': '0', 'data-input-position': 'top',
-      'data-theme': 'light', 'data-lang': 'en', 'crossorigin': 'anonymous'
+      'data-theme': (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'), 'data-lang': 'en', 'crossorigin': 'anonymous'
     };
     Object.keys(attrs).forEach(function (k) { t.setAttribute(k, attrs[k]); });
     t.async = true;

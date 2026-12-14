@@ -60,3 +60,29 @@
   inp.addEventListener('input', function () { sel.value = ''; show(inp.value); });
   sel.addEventListener('change', function () { inp.value = sel.value ? sel.value.replace(/(\d{3})(\d{3})(\d{3})/, '$1-$2-$3') : ''; show(sel.value); });
 })();
+
+// Light / dark mode switch, remembered across pages.
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme-btn');
+  function label() {
+    if (!btn) return;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = dark ? '&#9728; Light' : '&#9790; Dark';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    label();
+    // Let the comment widget follow the new colours.
+    if (window.DISQUS && window.disqus_config) {
+      window.DISQUS.reset({ reload: true, config: window.disqus_config });
+    }
+    var g = document.querySelector('iframe.giscus-frame');
+    if (g) g.contentWindow.postMessage({ giscus: { setConfig: { theme: t === 'dark' ? 'dark' : 'light' } } }, 'https://giscus.app');
+  }
+  if (btn) btn.addEventListener('click', function () {
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  label();
+})();
